@@ -1,7 +1,7 @@
 {
   "name": "switzerland-referendums",
   "title": "Swiss Referendum Results since 1848",
-  "description": "Swiss voters turn down nine in ten of the ideas citizens put on the ballot: only 27 of 246 popular initiatives have passed since 1893. Every national vote since 1848 with its type, turnout, yes share, cantons for and against, result and policy area.",
+  "description": "Swiss voters turn down nine in ten of the ideas citizens put on the ballot: 27 of 246 popular initiatives had passed by November 2026. Every national vote since 1848 with its type, turnout, yes share, cantons for and against, result and policy area.",
   "keywords": [
     "Swiss referendum results",
     "Swiss popular initiatives",
@@ -317,7 +317,7 @@
   "views": [
     {
       "name": "initiatives-by-decade",
-      "title": "Swiss voters have passed 27 of 246 popular initiatives, and none at all from the 1950s to the 1970s",
+      "title": "Swiss voters had passed 27 of 246 popular initiatives by November 2026, and none from the 1950s to the 1970s",
       "description": "National votes on citizens' initiatives in each decade, from the first in 1893 to November 2026. Labels show how many passed.",
       "resources": [
         "votes"
@@ -476,8 +476,8 @@
     },
     {
       "name": "turnout",
-      "title": "Turnout fell from 63% in the 1930s to 41% in the 1980s, and is back to 50%",
-      "description": "Share of people entitled to vote who took part in each Swiss national vote since 1879, and the average for each decade. Only men could vote until February 1971.",
+      "title": "Turnout fell from 63% in the 1930s to 41% in the 1980s, and was back to 50% in the 2020s",
+      "description": "Share of people entitled to vote who took part in each Swiss national vote since 1879, and the average across the questions asked in each decade (2020s to November 2026). Only men could vote until February 1971.",
       "resources": [
         "votes"
       ],
