@@ -1,0 +1,701 @@
+{
+  "name": "switzerland-referendums",
+  "title": "Swiss Referendum Results since 1848",
+  "description": "Swiss voters turn down nine in ten of the ideas citizens put on the ballot: only 27 of 246 popular initiatives have passed since 1893. Every national vote since 1848 with its type, turnout, yes share, cantons for and against, result and policy area.",
+  "keywords": [
+    "Swiss referendum results",
+    "Swiss popular initiatives",
+    "Switzerland votes since 1848",
+    "Swiss referendum turnout",
+    "direct democracy data",
+    "Swiss national votes",
+    "Volksabstimmung Ergebnisse",
+    "votations fédérales résultats"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://swissvotes.ch/page/dataset"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Swissvotes (2026): Swissvotes – the Database on the Swiss Popular Votes: Dataset. Année Politique Suisse, University of Bern",
+      "path": "https://swissvotes.ch/page/dataset"
+    },
+    {
+      "title": "Swissvotes codebook (German)",
+      "path": "https://swissvotes.ch/page/dataset/codebook-de.pdf"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 250,
+    "gate": {
+      "resources": {
+        "votes": {
+          "key": "vote_id",
+          "dateField": "date",
+          "minRows": 710,
+          "maxKeyLoss": 0.01
+        },
+        "tie-breaks": {
+          "key": "vote_id",
+          "dateField": "date",
+          "minRows": 4,
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "votes",
+      "path": "data/votes.csv",
+      "title": "Every Swiss national vote since 1848, with result, turnout, yes share and cantons",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "vote_id"
+        ],
+        "fields": [
+          {
+            "name": "vote_id",
+            "type": "string",
+            "description": "Vote number used by the Federal Statistical Office and Swissvotes. An initiative and its counter-proposal share a number: 82.1 is the initiative, 82.2 the counter-proposal."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day of the vote. A future date means the vote is announced but has not happened."
+          },
+          {
+            "name": "title_en",
+            "type": "string",
+            "description": "Short English title from Swissvotes. Blank where Swissvotes has none (most votes before 2007); use the German or French title."
+          },
+          {
+            "name": "title_de",
+            "type": "string",
+            "description": "Short German title from Swissvotes."
+          },
+          {
+            "name": "title_fr",
+            "type": "string",
+            "description": "Short French title from Swissvotes."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "How the question reached the ballot. Mandatory referendum: a decision that must go to the people, nearly always a change to the constitution. Optional referendum: a law or treaty challenged with signatures. Popular initiative: a change to the constitution proposed by citizens with signatures. Direct counter-proposal: parliament's alternative to an initiative.",
+            "constraints": {
+              "enum": [
+                "Mandatory referendum",
+                "Optional referendum",
+                "Popular initiative",
+                "Direct counter-proposal"
+              ]
+            }
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "description": "Legal outcome: accepted, rejected, or pending for a vote with no result yet.",
+            "constraints": {
+              "enum": [
+                "accepted",
+                "rejected",
+                "pending"
+              ]
+            }
+          },
+          {
+            "name": "turnout_pct",
+            "type": "number",
+            "description": "Ballots returned as a percent of people entitled to vote. Only men could vote until February 1971. Blank before 1879 and for pending votes."
+          },
+          {
+            "name": "yes_pct",
+            "type": "number",
+            "description": "Yes votes as a percent of valid votes. For most initiatives and counter-proposals put to the vote together before 1987 the base is all valid ballots, more than yes and no votes added together."
+          },
+          {
+            "name": "yes_votes",
+            "type": "integer",
+            "description": "Number of yes votes. Not yet in Swissvotes for votes since June 2024."
+          },
+          {
+            "name": "no_votes",
+            "type": "integer",
+            "description": "Number of no votes. Not yet in Swissvotes for votes since June 2024."
+          },
+          {
+            "name": "eligible_voters",
+            "type": "integer",
+            "description": "People entitled to vote. Blank before 1879 and not yet in Swissvotes for votes since June 2024."
+          },
+          {
+            "name": "people_majority",
+            "type": "string",
+            "description": "Whether more than half of valid votes were yes.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "cantons_majority",
+            "type": "string",
+            "description": "Whether more than half of the cantonal votes were yes (a tie counts as no), or 'not required' where the people's majority alone decides, as in optional referendums.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no",
+                "not required"
+              ]
+            }
+          },
+          {
+            "name": "cantons_yes",
+            "type": "number",
+            "description": "Cantonal votes in favour. Six cantons (Obwalden, Nidwalden, Basel-Stadt, Basel-Landschaft, Appenzell Ausserrhoden and Appenzell Innerrhoden) count half each. The total is 22 until 1978 and 23 since 1979. Also counted where a cantonal majority was not required."
+          },
+          {
+            "name": "cantons_no",
+            "type": "number",
+            "description": "Cantonal votes against, counted the same way."
+          },
+          {
+            "name": "policy_area",
+            "type": "string",
+            "description": "First policy area Swissvotes lists for the vote.",
+            "constraints": {
+              "enum": [
+                "State organisation",
+                "Foreign policy",
+                "Security policy",
+                "Economy",
+                "Agriculture",
+                "Public finance",
+                "Energy",
+                "Transport and infrastructure",
+                "Environment and living space",
+                "Social and societal policy",
+                "Education and research",
+                "Culture, religion and media"
+              ]
+            }
+          },
+          {
+            "name": "other_policy_areas",
+            "type": "string",
+            "description": "Any second and third policy areas, separated by semicolons."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Page for this vote on Swissvotes, with official texts, party positions and results by canton."
+          }
+        ]
+      }
+    },
+    {
+      "name": "tie-breaks",
+      "path": "data/tie-breaks.csv",
+      "title": "Tie-break questions between an initiative and its counter-proposal",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "vote_id"
+        ],
+        "fields": [
+          {
+            "name": "vote_id",
+            "type": "string",
+            "description": "Vote number used by the Federal Statistical Office and Swissvotes. The initiative has the same number ending in .1 and the counter-proposal .2 in the votes file."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day of the vote."
+          },
+          {
+            "name": "title_en",
+            "type": "string",
+            "description": "Short English title from Swissvotes. Blank where Swissvotes has none (most votes before 2007); use the German or French title."
+          },
+          {
+            "name": "title_de",
+            "type": "string",
+            "description": "Short German title from Swissvotes."
+          },
+          {
+            "name": "title_fr",
+            "type": "string",
+            "description": "Short French title from Swissvotes."
+          },
+          {
+            "name": "turnout_pct",
+            "type": "number",
+            "description": "Ballots returned as a percent of people entitled to vote."
+          },
+          {
+            "name": "initiative_pct",
+            "type": "number",
+            "description": "Votes preferring the initiative as a percent of votes preferring either one."
+          },
+          {
+            "name": "initiative_votes",
+            "type": "integer",
+            "description": "Votes preferring the initiative. Not yet in Swissvotes for 2026."
+          },
+          {
+            "name": "counter_proposal_votes",
+            "type": "integer",
+            "description": "Votes preferring the counter-proposal. Not yet in Swissvotes for 2026."
+          },
+          {
+            "name": "cantons_initiative",
+            "type": "number",
+            "description": "Cantonal votes preferring the initiative; six half cantons count half each."
+          },
+          {
+            "name": "cantons_counter_proposal",
+            "type": "number",
+            "description": "Cantonal votes preferring the counter-proposal."
+          },
+          {
+            "name": "people_preferred",
+            "type": "string",
+            "description": "Which one most voters preferred.",
+            "constraints": {
+              "enum": [
+                "Initiative",
+                "Counter-proposal"
+              ]
+            }
+          },
+          {
+            "name": "cantons_preferred",
+            "type": "string",
+            "description": "Which one most cantons preferred.",
+            "constraints": {
+              "enum": [
+                "Initiative",
+                "Counter-proposal"
+              ]
+            }
+          },
+          {
+            "name": "decided_result",
+            "type": "string",
+            "description": "Whether the tie-break settled the outcome. It only counts if the initiative and the counter-proposal both pass.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Page for this question on Swissvotes."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "initiatives-by-decade",
+      "title": "Swiss voters have passed 27 of 246 popular initiatives, and none at all from the 1950s to the 1970s",
+      "description": "National votes on citizens' initiatives in each decade, from the first in 1893 to November 2026. Labels show how many passed.",
+      "resources": [
+        "votes"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.type == 'Popular initiative' && datum.result != 'pending'"
+          },
+          {
+            "calculate": "isDate(datum.date) ? utcyear(datum.date) : toNumber(slice(datum.date, 0, 4))",
+            "as": "yr"
+          },
+          {
+            "calculate": "(floor(datum.yr / 10) * 10) + 's'",
+            "as": "decade"
+          },
+          {
+            "calculate": "datum.result == 'accepted' ? 1 : 0",
+            "as": "ok"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "total"
+              },
+              {
+                "op": "sum",
+                "field": "ok",
+                "as": "Passed"
+              }
+            ],
+            "groupby": [
+              "decade"
+            ]
+          },
+          {
+            "calculate": "datum.total - datum.Passed",
+            "as": "Rejected"
+          },
+          {
+            "calculate": "datum.Passed + ' of ' + datum.total",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "decade",
+            "type": "ordinal",
+            "axis": {
+              "title": "Decade of the vote (2020s so far)",
+              "labelAngle": 0,
+              "labelOverlap": true
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "fold": [
+                  "Passed",
+                  "Rejected"
+                ],
+                "as": [
+                  "outcome",
+                  "n"
+                ]
+              },
+              {
+                "calculate": "datum.outcome == 'Passed' ? 0 : 1",
+                "as": "o"
+              }
+            ],
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "n",
+                "type": "quantitative",
+                "stack": "zero",
+                "axis": {
+                  "title": "Popular initiatives voted on",
+                  "tickCount": 5
+                }
+              },
+              "order": {
+                "field": "o",
+                "type": "quantitative"
+              },
+              "color": {
+                "field": "outcome",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Passed",
+                    "Rejected"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c3c8cf"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "decade",
+                  "title": "Decade"
+                },
+                {
+                  "field": "Passed",
+                  "title": "Passed"
+                },
+                {
+                  "field": "Rejected",
+                  "title": "Rejected"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -8,
+              "fontSize": 11,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "total",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "turnout",
+      "title": "Turnout fell from 63% in the 1930s to 41% in the 1980s, and is back to 50%",
+      "description": "Share of people entitled to vote who took part in each Swiss national vote since 1879, and the average for each decade. Only men could vote until February 1971.",
+      "resources": [
+        "votes"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "isValid(datum.turnout_pct) && datum.turnout_pct != ''"
+          },
+          {
+            "calculate": "isDate(datum.date) ? utcyear(datum.date) : toNumber(slice(datum.date, 0, 4))",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.turnout_pct)",
+            "as": "t"
+          },
+          {
+            "calculate": "datum.title_en ? datum.title_en : datum.title_de",
+            "as": "title"
+          },
+          {
+            "calculate": "floor(datum.yr / 10) * 10",
+            "as": "d"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "circle",
+              "size": 22,
+              "opacity": 0.4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8
+                },
+                "scale": {
+                  "domainMin": 1875,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "t",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Turnout (% of people entitled to vote)"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    100
+                  ]
+                }
+              },
+              "color": {
+                "datum": "One vote",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Average of the decade",
+                    "One vote"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolOpacity": 1
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "title",
+                  "type": "nominal",
+                  "title": "Vote"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "t",
+                  "type": "quantitative",
+                  "title": "Turnout (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr >= 1880"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "mean",
+                    "field": "t",
+                    "as": "m"
+                  }
+                ],
+                "groupby": [
+                  "d"
+                ]
+              },
+              {
+                "calculate": "datum.d == 2020 ? 2023.5 : datum.d + 5",
+                "as": "mid"
+              },
+              {
+                "calculate": "datum.d + 's'",
+                "as": "dl"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "line",
+                  "strokeWidth": 2.5
+                },
+                "encoding": {
+                  "x": {
+                    "field": "mid",
+                    "type": "quantitative"
+                  },
+                  "y": {
+                    "field": "m",
+                    "type": "quantitative"
+                  },
+                  "color": {
+                    "datum": "Average of the decade",
+                    "type": "nominal"
+                  }
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.d == 1930 || datum.d == 1980 || datum.d == 2020"
+                  },
+                  {
+                    "calculate": "format(datum.m, '.0f') + '%'",
+                    "as": "lab"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "dy": -14,
+                  "fontSize": 13,
+                  "fontWeight": "bold",
+                  "color": "#111827",
+                  "stroke": "white",
+                  "strokeWidth": 4
+                },
+                "encoding": {
+                  "x": {
+                    "field": "mid",
+                    "type": "quantitative"
+                  },
+                  "y": {
+                    "field": "m",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "lab",
+                    "type": "nominal"
+                  }
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.d == 1930 || datum.d == 1980 || datum.d == 2020"
+                  },
+                  {
+                    "calculate": "format(datum.m, '.0f') + '%'",
+                    "as": "lab"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "dy": -14,
+                  "fontSize": 13,
+                  "fontWeight": "bold",
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "x": {
+                    "field": "mid",
+                    "type": "quantitative"
+                  },
+                  "y": {
+                    "field": "m",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "lab",
+                    "type": "nominal"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "resolve": {
+          "scale": {
+            "color": "shared"
+          }
+        }
+      }
+    }
+  ]
+}
