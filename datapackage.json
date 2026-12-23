@@ -407,6 +407,12 @@
                 "axis": {
                   "title": "Popular initiatives voted on",
                   "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
                 }
               },
               "order": {

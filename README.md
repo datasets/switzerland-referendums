@@ -6,7 +6,7 @@ Swiss voters turn down nine in ten of the ideas citizens put on the ballot. Of 2
 - **Parliament does far better.** Voters accepted 75% of the proposals that had to go to a vote, mostly constitutional changes, and 58% of the laws and treaties that opponents forced to one.
 - **Ten times, the people said yes and the cantons said no.** Constitutional changes usually need both. The latest was the 2020 initiative on corporate responsibility abroad: 50.7% of voters, but only 8.5 of 23 cantons.
 - **Turnout has run from 27% to 86%.** The high was in 1922, on a one-off wealth tax that 87% rejected. The low was in June 1972, on protecting the currency.
-- **The closest result was a 2017 VAT rise for pensions.** It lost with 49.95% yes, about 2,400 votes short out of 2.5 million.
+- **The closest result, by share of the vote, was a 2017 VAT rise for pensions.** It lost with 49.95% yes, about 2,400 votes short out of 2.5 million.
 
 ## Data
 
